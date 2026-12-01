@@ -659,7 +659,29 @@ class auth extends \auth_plugin_base {
             $params['ErrorURL'] = (new moodle_url('/login/index.php', ['saml' => 0]))->out(false);
         }
         $params['AllowCreate'] = $this->config->allowcreate == 1;
+       
+        // Preserve the destination through the SAML round trip.
+        $destination = $SESSION->wantsurl ?? '';
+        if (empty($destination)) {
+            // Automatic login can start before Moodle records the referrer.
+            $referer = get_local_referer(false);
+            if (
+                !empty($referer)
+                && strpos($referer, $CFG->wwwroot . '/login/') !== 0
+                && strpos($referer, $CFG->wwwroot . '/auth/') !== 0
+            ) {
+                $destination = $referer;
+            }
+        }
 
+        $destination = clean_param($destination, PARAM_LOCALURL);
+        if (!empty($destination)) {
+            $params['ReturnTo'] = (new moodle_url('/auth/saml2/login.php', [
+                'wantsurl' => $destination,
+                'idp' => $SESSION->saml2idp,
+                'passive' => $passive ? 1 : 0,
+            ]))->out(false);
+        }
         $auth = new \SimpleSAML\Auth\Simple($this->spname);
         // Redirect to IdP login page for authentication.
         $auth->requireAuth($params);
