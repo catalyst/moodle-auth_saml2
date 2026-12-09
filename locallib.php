@@ -24,7 +24,7 @@
 
 use auth_saml2\event\cert_regenerated;
 
-// @codingStandardsIgnoreStart
+// phpcs:disable
 /**
  * This function is mostly a direct cut and paste from SimpleSAMLPHP with
  * only minor bootstrapping differences. As such it is formatted according
@@ -261,6 +261,7 @@ function auth_saml2_get_sp_metadata($baseurl = '') {
 
     return $xml;
 }
+// phpcs:enable
 
 /**
  * Used for adminlib::set_updatedcallback which requires a string that resolves to a function.
@@ -287,24 +288,30 @@ function auth_saml2_update_sp_metadata() {
  * @param array $customfields list of custom profile fields
  * @since Moodle 3.3
  */
-function auth_saml2_display_auth_lock_options($settings, $auth, $userfields, $helptext, $mapremotefields, $updateremotefields, $customfields = array()) {
+function auth_saml2_display_auth_lock_options($settings, $auth, $userfields, $helptext, $mapremotefields, $updateremotefields, $customfields = []) {
     global $DB;
 
     // Introductory explanation and help text.
     if ($mapremotefields) {
-        $settings->add(new admin_setting_heading($auth.'/data_mapping', new lang_string('auth_data_mapping', 'auth'), $helptext));
+        $settings->add(new admin_setting_heading($auth . '/data_mapping', new lang_string('auth_data_mapping', 'auth'), $helptext));
     } else {
-        $settings->add(new admin_setting_heading($auth.'/auth_fieldlocks', new lang_string('auth_fieldlocks', 'auth'), $helptext));
+        $settings->add(new admin_setting_heading($auth . '/auth_fieldlocks', new lang_string('auth_fieldlocks', 'auth'), $helptext));
     }
 
     // Generate the list of options.
-    $lockoptions = array ('unlocked'        => get_string('unlocked', 'auth_saml2'),
-                          'unlockedifempty' => get_string('unlockedifempty', 'auth_saml2'),
-                          'locked'          => get_string('locked', 'auth_saml2'));
-    $updatelocaloptions = array('oncreate'  => get_string('update_oncreate', 'auth_saml2'),
-                                'onlogin'   => get_string('update_onlogin', 'auth_saml2'));
-    $updateextoptions = array('0'  => get_string('update_never', 'auth_saml2'),
-                              '1'  => get_string('update_onupdate', 'auth_saml2'));
+    $lockoptions = [
+        'unlocked' => get_string('unlocked', 'auth_saml2'),
+        'unlockedifempty' => get_string('unlockedifempty', 'auth_saml2'),
+        'locked' => get_string('locked', 'auth_saml2'),
+    ];
+    $updatelocaloptions = [
+        'oncreate' => get_string('update_oncreate', 'auth_saml2'),
+        'onlogin' => get_string('update_onlogin', 'auth_saml2'),
+    ];
+    $updateextoptions = [
+        '0' => get_string('update_never', 'auth_saml2'),
+        '1' => get_string('update_onupdate', 'auth_saml2'),
+    ];
 
     // Generate the list of profile fields to allow updates / lock.
     if (!empty($customfields)) {
@@ -342,32 +349,60 @@ function auth_saml2_display_auth_lock_options($settings, $auth, $userfields, $he
             // Display a message that the field can not be mapped because it's too long.
             $url = new moodle_url('/user/profile/index.php');
             $a = (object)['fieldname' => s($fieldname), 'shortname' => s($field), 'charlimit' => 67, 'link' => $url->out()];
-            $settings->add(new admin_setting_heading($auth.'/field_not_mapped_'.sha1($field), '',
-                get_string('cannotmapfield', 'auth_saml2', $a)));
+            $settings->add(new admin_setting_heading(
+                $auth . '/field_not_mapped_' . sha1($field),
+                '',
+                get_string('cannotmapfield', 'auth_saml2', $a)
+            ));
         } else if ($mapremotefields) {
             // We are mapping to a remote field here.
             // Mapping.
-            $settings->add(new admin_setting_configtext("auth_{$auth}/field_map_{$field}",
-                get_string('auth_fieldmapping', 'auth_saml2', $fieldname), '', '', PARAM_RAW, 30));
+            $settings->add(new admin_setting_configtext(
+                "auth_{$auth}/field_map_{$field}",
+                get_string('auth_fieldmapping', 'auth_saml2', $fieldname),
+                '',
+                '',
+                PARAM_RAW,
+                30
+            ));
 
             // Update local.
-            $settings->add(new admin_setting_configselect("auth_{$auth}/field_updatelocal_{$field}",
-                get_string('auth_updatelocalfield', 'auth_saml2', $fieldname), '', 'oncreate', $updatelocaloptions));
+            $settings->add(new admin_setting_configselect(
+                "auth_{$auth}/field_updatelocal_{$field}",
+                get_string('auth_updatelocalfield', 'auth_saml2', $fieldname),
+                '',
+                'oncreate',
+                $updatelocaloptions
+            ));
 
             // Update remote.
             if ($updateremotefields) {
-                $settings->add(new admin_setting_configselect("auth_{$auth}/field_updateremote_{$field}",
-                    get_string('auth_updateremotefield', 'auth_saml2', $fieldname), '', 0, $updateextoptions));
+                $settings->add(new admin_setting_configselect(
+                    "auth_{$auth}/field_updateremote_{$field}",
+                    get_string('auth_updateremotefield', 'auth_saml2', $fieldname),
+                    '',
+                    0,
+                    $updateextoptions
+                ));
             }
 
             // Lock fields.
-            $settings->add(new admin_setting_configselect("auth_{$auth}/field_lock_{$field}",
-                get_string('auth_fieldlockfield', 'auth_saml2', $fieldname), '', 'unlocked', $lockoptions));
-
+            $settings->add(new admin_setting_configselect(
+                "auth_{$auth}/field_lock_{$field}",
+                get_string('auth_fieldlockfield', 'auth_saml2', $fieldname),
+                '',
+                'unlocked',
+                $lockoptions
+            ));
         } else {
             // Lock fields Only.
-            $settings->add(new admin_setting_configselect("auth_{$auth}/field_lock_{$field}",
-                get_string('auth_fieldlockfield', 'auth_saml2', $fieldname), '', 'unlocked', $lockoptions));
+            $settings->add(new admin_setting_configselect(
+                "auth_{$auth}/field_lock_{$field}",
+                get_string('auth_fieldlockfield', 'auth_saml2', $fieldname),
+                '',
+                'unlocked',
+                $lockoptions
+            ));
         }
     }
 }
@@ -448,7 +483,7 @@ function auth_saml2_get_idps($active = false, $asarray = false) {
  */
 function auth_saml2_process_regenerate_form($fromform) {
     global $CFG, $USER;
-    $dn = array(
+    $dn = [
         'commonName' => substr($fromform->commonname, 0, 64),
         'countryName' => $fromform->countryname,
         'emailAddress' => $fromform->email,
@@ -456,7 +491,7 @@ function auth_saml2_process_regenerate_form($fromform) {
         'organizationName' => $fromform->organizationname,
         'stateOrProvinceName' => $fromform->stateorprovincename,
         'organizationalUnitName' => $fromform->organizationalunitname,
-    );
+    ];
     $numberofdays = $fromform->expirydays;
 
     $saml2auth = new \auth_saml2\auth();
@@ -479,7 +514,6 @@ function auth_saml2_process_regenerate_form($fromform) {
         return $error;
     }
 }
-// @codingStandardsIgnoreEnd
 
 /**
  * Common shared admin nav
