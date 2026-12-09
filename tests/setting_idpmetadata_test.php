@@ -169,7 +169,7 @@ final class setting_idpmetadata_test extends \advanced_testcase {
      *
      * @return void
      */
-    public static function tearDownAfterClass(): void {  // @codingStandardsIgnoreLine - ignore case of function.
+    public static function tearDownAfterClass(): void {
         parent::tearDownAfterClass();
         if (self::$config) {
             self::$config = null;

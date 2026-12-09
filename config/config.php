@@ -23,6 +23,7 @@
  */
 
 use auth_saml2\ssl_algorithms;
+use SimpleSAML\Utils\HTTP;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -73,6 +74,7 @@ $config = [
     'session.cookie.path'     => $CFG->sessioncookiepath,
     'session.cookie.domain'   => null,
     'session.cookie.secure'   => !empty($CFG->cookiesecure),
+    'session.cookie.samesite' => !empty($CFG->cookiesecure) && (new HTTP())->canSetSameSiteNone() ? 'None' : null,
     'session.cookie.lifetime' => 0,
 
     'session.phpsession.cookiename' => null,
