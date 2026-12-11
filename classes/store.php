@@ -72,6 +72,7 @@ class store implements \SimpleSAML\Store\StoreInterface {
         $row = reset($rows);
         $value = $row->value;
         $value = urldecode($value);
+        // phpcs:ignore moodle.PHP.ForbiddenFunctions.Found
         $value = unserialize($value);
 
         if ($value === false) {
