@@ -28,9 +28,10 @@ the user is redirected to here which forces SAML auth and then
 returns to the wantsurl.
 */
 
-// @codingStandardsIgnoreStart
+// Require_login is not needed here.
+// phpcs:disable moodle.Files.RequireLogin.Missing
 require_once(__DIR__ . '/../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.RequireLogin.Missing
 require('setup.php');
 
 // Get the wants if set. May be set as either wantsurl or wants from the button on the login page.

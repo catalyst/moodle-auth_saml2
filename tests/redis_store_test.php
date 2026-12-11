@@ -116,7 +116,6 @@ final class redis_store_test extends \advanced_testcase {
      * Helper method to determine whether a Redis server is available to run these tests.
      * If AUTH_SAML2_REDIS_STORE_TEST_SERVER is not set most of these tests will be skipped.
      *
-     * @uses AUTH_SAML2_REDIS_STORE_TEST_SERVER
      * @return bool
      */
     protected function is_redis_available() {
