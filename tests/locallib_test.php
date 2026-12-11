@@ -16,6 +16,7 @@
 
 namespace auth_saml2;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use SimpleXMLElement;
 
 defined('MOODLE_INTERNAL') || die();
@@ -171,10 +172,10 @@ final class locallib_test extends \advanced_testcase {
     /**
      * Test SAML request ID validation.
      *
-     * @dataProvider provider_is_valid_saml_id
      * @param string $id
      * @param bool $expected
      */
+    #[DataProvider('provider_is_valid_saml_id')]
     public function test_auth_saml2_is_valid_saml_id(string $id, bool $expected): void {
         $this->assertSame($expected, auth_saml2_is_valid_saml_id($id));
     }
@@ -225,11 +226,11 @@ final class locallib_test extends \advanced_testcase {
     /**
      * Test that only exactly registered http(s) ACS URLs are accepted.
      *
-     * @dataProvider provider_is_registered_acs
      * @param array $registered
      * @param string $acs
      * @param bool $expected
      */
+    #[DataProvider('provider_is_registered_acs')]
     public function test_auth_saml2_is_registered_acs(array $registered, string $acs, bool $expected): void {
         $this->assertSame($expected, auth_saml2_is_registered_acs($registered, $acs));
     }
