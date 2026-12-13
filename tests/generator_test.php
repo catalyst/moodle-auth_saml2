@@ -16,17 +16,20 @@
 
 namespace auth_saml2;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
+
 /**
  * Unit tests for test data generator.
  *
  * @package     auth_saml2
  * @category    test
- * @group       auth_saml2
- * @covers      \auth_saml2_generator
  * @copyright   2021 Catalyst IT Australia {@link http://www.catalyst-au.net}
  * @copyright   2021 Moodle Pty Ltd <support@moodle.com>
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+#[Group('auth_saml2')]
+#[CoversClass(\auth_saml2_generator::class)]
 final class generator_test extends \advanced_testcase {
     /**
      * Set up
@@ -42,7 +45,8 @@ final class generator_test extends \advanced_testcase {
      * @return auth_saml2_generator|auth_saml2\testing\generator
      */
     protected function get_generator() {
-        if (class_exists('\core\testing\component_generator')) { // Required for Totara 15 support.
+        // Required for Totara 15 support.
+        if (class_exists('\core\testing\component_generator')) {
             return $generator = \auth_saml2\testing\generator::instance();
         } else {
             return $this->getDataGenerator()->get_plugin_generator('auth_saml2');

@@ -25,9 +25,10 @@
 
 use auth_saml2\admin\saml2_settings;
 
-// @codingStandardsIgnoreStart
+// Require_login is not needed here.
+// phpcs:disable moodle.Files.RequireLogin.Missing
 require_once(__DIR__ . '/../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.RequireLogin.Missing
 require('setup.php');
 
 $site = get_site();

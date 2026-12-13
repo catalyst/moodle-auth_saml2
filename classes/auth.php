@@ -227,7 +227,7 @@ class auth extends \auth_plugin_base {
      */
     private function log($msg) {
         if ($this->is_debugging()) {
-            // @codingStandardsIgnoreLine
+            // phpcs:ignore
             error_log('auth_saml2: ' . $msg);
 
             // If SSP logs to tmp file we want these to also go there.

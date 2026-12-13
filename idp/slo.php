@@ -22,8 +22,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-
+// Require_login is not needed here.
+// phpcs:disable moodle.Files.RequireLogin.Missing
 require_once(__DIR__ . '/../../../config.php');
+// phpcs:enable moodle.Files.RequireLogin.Missing
 require_once($CFG->dirroot . '/auth/saml2/setup.php');
 
 require_logout();
