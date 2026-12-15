@@ -23,6 +23,7 @@
  */
 
 namespace auth_saml2\admin;
+
 use admin_setting_heading;
 use html_writer;
 

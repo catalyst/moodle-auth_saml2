@@ -24,7 +24,7 @@
 
 use auth_saml2\event\cert_regenerated;
 
-// @codingStandardsIgnoreStart
+// phpcs:disable
 /**
  * This function is mostly a direct cut and paste from SimpleSAMLPHP with
  * only minor bootstrapping differences. As such it is formatted according
@@ -479,7 +479,7 @@ function auth_saml2_process_regenerate_form($fromform) {
         return $error;
     }
 }
-// @codingStandardsIgnoreEnd
+// phpcs:enable
 
 /**
  * Common shared admin nav

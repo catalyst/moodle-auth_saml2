@@ -28,9 +28,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-// @codingStandardsIgnoreStart
+// Require_login is not needed here.
+// phpcs:disable moodle.Files.RequireLogin.Missing
 require_once(__DIR__ . '/../../../config.php');
-// @codingStandardsIgnoreEnd
+// phpcs:enable moodle.Files.RequireLogin.Missing
 require_once('../setup.php');
 require_once('../locallib.php');
 
@@ -42,7 +43,7 @@ if ($download) {
 // Allow generating SP metadata for a different domain which can
 // be useful for setting up saml prior to a DNS cutover.
 // Needs to be public so an IdP can load it ahead of time.
-$baseurl = optional_param('baseurl', $CFG->wwwroot, PARAM_URL);
+$baseurl = $CFG->wwwroot;
 
 // To keep it simple, every time you visit this page, it should rebuild the SP XML.
 $file = $saml2auth->get_file_sp_metadata_file($baseurl);
