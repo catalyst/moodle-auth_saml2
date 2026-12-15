@@ -24,6 +24,7 @@
  */
 
 use auth_saml2\admin\saml2_settings;
+use SimpleSAML\Error\Exception as SimpleSAML_Error_Exception;
 
 // Require_login is not needed here.
 // phpcs:disable moodle.Files.RequireLogin.Missing
